@@ -1,0 +1,85 @@
+﻿@{
+    ViewData["Title"] = "About CleanShop";
+}
+
+<div class="container my-5">
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold custom-font">@ViewData["Title"]</h1>
+        <p class="lead text-muted">
+            CleanShop is more than just a store — it’s a modern digital experience designed to make shopping simple, secure, and enjoyable.
+        </p>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 h-100">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-bullseye text-warning"></i> Our Mission</h4>
+                    <p class="text-muted">
+                        To deliver a seamless shopping experience by combining modern UI/UX design, secure transactions, and responsive customer support.
+                        We aim to empower users with intuitive tools and a clean digital environment.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 h-100">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-lightbulb-fill text-warning"></i> Our Vision</h4>
+                    <p class="text-muted">
+                        To become a leading digital marketplace recognized for innovation, trust, and design excellence.
+                        CleanShop envisions a future where technology and design merge to create effortless shopping journeys.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Values Section -->
+    <div class="card shadow-lg border-0 mb-5">
+        <div class="card-body p-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-heart-fill text-warning"></i> Our Values</h4>
+            <ul class="text-muted">
+                <li><strong>Transparency:</strong> Clear policies and honest communication.</li>
+                <li><strong>Security:</strong> Protecting customer data with industry standards.</li>
+                <li><strong>Innovation:</strong> Continuous improvement in design and workflow.</li>
+                <li><strong>Community:</strong> Building trust and long-term relationships with users.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold custom-font mb-4">Meet Our Team</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <i class="bi bi-person-circle display-4 text-warning mb-3"></i>
+                        <h5 class="fw-bold">Oray</h5>
+                        <p class="text-muted">Front-End Developer & Workflow Architect</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <i class="bi bi-person-circle display-4 text-warning mb-3"></i>
+                        <h5 class="fw-bold">CleanShop Team</h5>
+                        <p class="text-muted">Designers, Developers, and Support Specialists</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center mt-5">
+        <h5 class="fw-bold mb-3">Want to learn more?</h5>
+        <a asp-controller="Home" asp-action="Contact" class="btn btn-warning btn-lg">
+            <i class="bi bi-envelope-fill"></i> Get in Touch
+        </a>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+﻿@using CleanShop.Application.DTOs
+@model ProductDto
+
+@{
+    ViewData["Title"] = "Update Product Price";
+}
+
+<div class="container my-5">
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold custom-font">@ViewData["Title"]</h1>
+        <p class="lead text-muted">
+            Adjust the product price below. Keep your store updated with accurate pricing.
+        </p>
+    </div>
+
+    <!-- Product Info Card -->
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-cash-stack"></i> Product Information</h5>
+                </div>
+                <div class="card-body text-center">
+                    <i class="bi bi-bag-fill display-4 text-warning mb-3"></i>
+                    <h4 class="fw-bold">@Model.Name</h4>
+                    <p class="text-muted mb-3">
+                        Current Price: <span class="fw-bold text-warning">@Model.Price ₺</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Form -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Update Price</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="UpdatePrice" method="post" class="row g-3">
+                        <input type="hidden" name="id" value="@Model.Id" />
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold">New Price</label>
+                            <input type="number" name="price" step="0.01" class="form-control"
+                                   placeholder="Enter new price..." required />
+                        </div>
+
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-warning btn-lg px-4">
+                                <i class="bi bi-check-circle"></i> Save Changes
+                            </button>
+                            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-lg px-4">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

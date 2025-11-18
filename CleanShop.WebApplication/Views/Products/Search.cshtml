@@ -1,0 +1,61 @@
+﻿@using CleanShop.Application.DTOs
+@model IReadOnlyList<ProductDto>
+
+@{
+    ViewData["Title"] = "Search Results";
+}
+
+<div class="container my-5">
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold custom-font">@ViewData["Title"]</h1>
+        <p class="lead text-muted">
+            Showing results for your search. Discover products that match your query.
+        </p>
+    </div>
+
+    <!-- Search Form -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form asp-controller="Products" asp-action="Search" method="get" class="d-flex">
+                <input type="text" name="query" class="form-control me-2"
+                       placeholder="Search products..."
+                       value="@Context.Request.Query["query"]" />
+                <button type="submit" class="btn btn-warning">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-lg border-0">
+                        <div class="card-body text-center">
+                            <i class="bi bi-bag-fill display-4 text-warning mb-3"></i>
+                            <h5 class="fw-bold">@product.Name</h5>
+                            <p class="text-muted mb-3">
+                                Price: <span class="fw-bold text-warning">@product.Price ₺</span>
+                            </p>
+                            <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id"
+                               class="btn btn-outline-dark btn-sm">
+                                <i class="bi bi-info-circle"></i> Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning text-center">
+            <i class="bi bi-exclamation-circle"></i> No products found for your search.
+        </div>
+    }
+</div>
